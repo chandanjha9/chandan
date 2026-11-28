@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { attachJourney, JOURNEY_VH } from './state/journey.js';
 import { useInView } from './hooks/useInView.js';
+import { useAfterLoad } from './hooks/useAfterLoad.js';
 import { Hero, SceneCopy } from './overlay/JourneyCopy.jsx';
 import DebugHud from './overlay/DebugHud.jsx';
 import Stats from './sections/Stats.jsx';
@@ -14,10 +15,11 @@ export default function App() {
   // The canvas exists only while the journey is on screen; past scene 8 it
   // unmounts and the WebGL context is released.
   const journeyVisible = useInView(journeyRef);
+  const afterLoad = useAfterLoad();
 
   return (
     <>
-      {journeyVisible && (
+      {afterLoad && journeyVisible && (
         <Suspense fallback={null}>
           <JourneyCanvas />
         </Suspense>
