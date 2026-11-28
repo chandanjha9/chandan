@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Enterprise Resource Planning (ERP) System",
+    "from": "Mar 2026",
+    "to": "Present",
+    "platform": "Web",
+    "tags": ["Manual Testing", "API Testing", "SQL", "Jira"],
+    "points": [
+      "Evaluated 15+ ERP modules including Purchase, Sales, Inventory, Warehouse, Finance, Accounting, Production and Reporting for end-to-end workflow accuracy.",
+      "Conducted Functional, Regression, Integration, Smoke, Sanity and End-to-End testing across multiple release cycles.",
+      "Validated accounting workflows including Ledger, Voucher, Financial Reports and Stock Transactions against business rules and calculations.",
+      "Confirmed REST API functionality in Postman and authenticated backend data via SQL; built test cases, scenarios and release validation checklists."
+    ],
+    "featured": true
+  },
+  {
+    "title": "Restaurant ERP & POS Management System",
+    "from": "Aug 2025",
+    "to": "Feb 2026",
+    "platform": "Web & Mobile",
+    "tags": ["Web Testing", "Mobile Testing"],
+    "points": [
+      "Conducted Functional, Regression, Smoke and Sanity testing for web and mobile applications.",
+      "Examined POS, Billing, Kitchen, Inventory, Menu Management and Reporting modules.",
+      "Assessed UI behaviour, business workflows, role-based permissions and financial calculations across multiple user roles.",
+      "Completed end-to-end testing covering Order Placement, Kitchen Processing, Billing, Payment and Report Generation."
+    ],
+    "featured": false
+  }
+]

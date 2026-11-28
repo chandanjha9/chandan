@@ -1,0 +1,9 @@
+[
+  { "group": "Testing types", "items": ["Functional", "Regression", "Integration", "System", "Smoke", "Sanity", "UAT", "End-to-End", "UI"], "learning": false },
+  { "group": "Test design", "items": ["Requirement Analysis", "Test Case Design", "Test Scenario Creation", "RTM", "Test Execution"], "learning": false },
+  { "group": "API & data", "items": ["API Testing (Postman)", "SQL Database Validation"], "learning": false },
+  { "group": "Platforms", "items": ["Web Testing", "Mobile Testing", "Cross-Browser Testing", "Cross-Platform Testing"], "learning": false },
+  { "group": "Process", "items": ["SDLC", "STLC", "Bug Life Cycle", "Defect Tracking", "Agile & Scrum"], "learning": false },
+  { "group": "Tools", "items": ["Jira", "Postman", "MS Excel", "Google Sheets"], "learning": false },
+  { "group": "Learning", "items": ["Selenium (basics)", "AI-assisted QA"], "learning": true }
+]

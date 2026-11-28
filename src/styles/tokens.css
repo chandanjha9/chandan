@@ -1,0 +1,69 @@
+/* Design tokens — section 4 of the brief. Green = pass, amber = defect. */
+@font-face {
+  font-family: 'Sora';
+  src: url('/fonts/sora-latin-600-normal.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('/fonts/sora-latin-700-normal.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Colour */
+  --bg: #0B0E14;
+  --surface: #141A24;
+  --surface-raised: #1C2432;
+  --border: #263040;
+  --text: #E6EAF2;
+  --text-muted: #8A94A6;
+  --pass: #22D3A0;
+  --defect: #F59E0B;
+  --fail: #EF4444;
+  --info: #60A5FA;
+
+  /* Type */
+  --font-heading: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --fs-hero: clamp(2.5rem, 6vw, 5rem);
+  --fs-section: clamp(1.75rem, 3vw, 2.5rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --lh-heading: 1.2;
+  --lh-body: 1.6;
+
+  /* Spacing — 8px base */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --space-7: 160px;
+
+  /* Radius */
+  --radius-card: 8px;
+  --radius-pill: 999px;
+  --radius-input: 4px;
+}

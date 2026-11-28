@@ -1,0 +1,128 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-heading); line-height: var(--lh-heading); margin: 0; }
+p, ul { margin: 0; }
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--pass); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Canvas ---------- */
+.journey-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  opacity: 0; transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.journey-canvas.is-ready { opacity: 1; }
+
+main { position: relative; z-index: 1; }
+
+/* ---------- Journey layout ----------
+   --journey-vh viewports tall; scroll length is (vh - 1) viewports. Blocks are
+   placed at a fraction (--from) of that length and pinned for --span of it. */
+.journey {
+  --journey-scroll: calc((var(--journey-vh) - 1) * 100vh);
+  position: relative;
+  height: calc(var(--journey-vh) * 100vh);
+}
+.hero, .stage {
+  position: absolute; left: 0; right: 0;
+  top: calc(var(--from) * var(--journey-scroll));
+  height: calc(var(--span) * var(--journey-scroll) + 100vh);
+  pointer-events: none;
+}
+.hero__inner, .stage__card { pointer-events: auto; }
+
+.hero__inner {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 clamp(16px, 6vw, 96px);
+  gap: var(--space-2);
+}
+.hero__name { font-size: var(--fs-hero); font-weight: 700; letter-spacing: 0.01em; }
+.hero__title {
+  font-family: var(--font-mono); color: var(--pass);
+  letter-spacing: 0.2em; text-transform: none; font-weight: 500;
+}
+.hero__tagline { color: var(--text-muted); max-width: 32ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.hero__hint {
+  position: absolute; bottom: var(--space-4); left: 50%; transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.1em;
+}
+
+.btn {
+  font: 500 1rem/1 var(--font-body);
+  padding: 14px var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 48px;
+}
+.btn--primary { background: var(--pass); color: var(--bg); border-color: var(--pass); }
+.btn--ghost { background: transparent; color: var(--text); }
+.btn--ghost:hover { background: var(--surface-raised); }
+
+/* ---------- Stage copy ---------- */
+.stage__card {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  gap: var(--space-1);
+  padding: 0 clamp(16px, 6vw, 96px) clamp(var(--space-4), 10vh, var(--space-6));
+  max-width: 40rem;
+}
+.stage__step { font-family: var(--font-mono); color: var(--pass); font-size: 0.875rem; letter-spacing: 0.15em; }
+.stage__heading { font-size: var(--fs-section); font-weight: 700; }
+.stage__copy { font-size: 1.125rem; }
+.stage__detail {
+  list-style: none; padding: 0; margin-top: var(--space-1);
+  display: flex; flex-wrap: wrap; gap: var(--space-1);
+}
+.stage__detail li {
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  padding: 4px 12px; background: rgba(11, 14, 20, 0.7);
+}
+
+/* ---------- DOM sections ---------- */
+.section {
+  position: relative;
+  background: var(--bg);
+  padding: var(--space-6) clamp(16px, 6vw, 96px);
+}
+.section__heading { font-size: var(--fs-section); margin-bottom: var(--space-4); }
+.stats {
+  list-style: none; padding: 0;
+  display: grid; gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.stats__item { display: flex; flex-direction: column; gap: 4px; }
+.stats__value {
+  font-family: var(--font-mono); font-weight: 500; font-size: 2.5rem;
+  color: var(--pass); font-variant-numeric: tabular-nums;
+}
+.stats__label { color: var(--text-muted); }
+
+/* ---------- Debug ---------- */
+.debug-hud {
+  position: fixed; top: 8px; left: 8px; z-index: 10;
+  font: 12px/1.4 var(--font-mono); color: var(--pass);
+  background: rgba(11, 14, 20, 0.85); border: 1px solid var(--border);
+  padding: 6px 10px; border-radius: var(--radius-input);
+}

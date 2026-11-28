@@ -1,0 +1,47 @@
+{
+  "name": "Chandan Jha",
+  "displayName": "CHANDAN JHA",
+  "title": "QA Engineer",
+  "tagline": "I don't just find bugs. I prove the software works.",
+  "location": "Noida Sector 62, Uttar Pradesh, India",
+  "email": "jha.chandan0827@gmail.com",
+  "phone": "+91 9576840671",
+  "linkedin": "https://linkedin.com/in/chandan-krjha",
+  "linkedinLabel": "linkedin.com/in/chandan-krjha",
+  "resumeUrl": "/Chandan_Jha_QA_Engineer.pdf",
+  "hero": {
+    "primaryCta": "See how I work ↓",
+    "secondaryCta": "Download Resume",
+    "scrollHint": "Scroll to begin"
+  },
+  "journeyIntro": {
+    "overline": "HOW I WORK",
+    "heading": "Eight stages. Every release."
+  },
+  "skipLabel": "Skip to CV ↓",
+  "sectionHeadings": {
+    "stats": "By the numbers",
+    "experience": "Experience",
+    "skills": "Skills & Tools",
+    "projects": "Projects",
+    "certifications": "Certification & Education",
+    "contact": "Get in touch"
+  },
+  "contact": {
+    "closingLine": "Let's make sure it works before your users find out it doesn't.",
+    "button": "Download Resume"
+  },
+  "footer": {
+    "copyright": "© 2026 Chandan Jha",
+    "toggleSimplified": "View simplified",
+    "toggle3d": "View in 3D"
+  },
+  "stats": [
+    { "value": "1+", "unit": "Year", "label": "Experience" },
+    { "value": "300+", "label": "Test Cases Designed" },
+    { "value": "500+", "label": "Test Cases Executed" },
+    { "value": "120+", "label": "Defects Found" },
+    { "value": "50+", "label": "APIs Verified" },
+    { "value": "15+", "label": "ERP Modules" }
+  ]
+}
