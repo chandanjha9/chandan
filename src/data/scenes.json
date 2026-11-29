@@ -5,8 +5,16 @@
     "step": "01",
     "heading": "Requirement Analysis",
     "copy": "It starts with understanding — not clicking.",
-    "detail": ["FRD and SRS study", "Acceptance criteria", "Scope definition", "Clarification list"],
-    "range": [0.08, 0.195]
+    "detail": [
+      "FRD and SRS study",
+      "Acceptance criteria",
+      "Scope definition",
+      "Clarification list"
+    ],
+    "range": [
+      0.08,
+      0.195
+    ]
   },
   {
     "id": 2,
@@ -14,8 +22,15 @@
     "step": "02",
     "heading": "Clarification & Sprint Discussion",
     "copy": "Ambiguity dies in discussion, not in production.",
-    "detail": ["Agile Scrum ceremonies", "Developer and BA collaboration", "Criteria agreed before build"],
-    "range": [0.195, 0.31]
+    "detail": [
+      "Agile Scrum ceremonies",
+      "Developer and BA collaboration",
+      "Criteria agreed before build"
+    ],
+    "range": [
+      0.195,
+      0.31
+    ]
   },
   {
     "id": 3,
@@ -23,17 +38,34 @@
     "step": "03",
     "heading": "Test Planning & Scenario Design",
     "copy": "Scope. Strategy. Coverage.",
-    "detail": ["Test plan", "Entry and exit criteria", "Test types", "Environment and device matrix", "RTM"],
-    "range": [0.31, 0.425]
+    "detail": [
+      "Test plan",
+      "Entry and exit criteria",
+      "Test types",
+      "Environment and device matrix",
+      "RTM"
+    ],
+    "range": [
+      0.31,
+      0.425
+    ]
   },
   {
     "id": 4,
     "slug": "test-case-design",
     "step": "04",
     "heading": "Test Case Design",
-    "copy": "300+ test cases. Positive, negative, boundary.",
-    "detail": ["Scenario to case decomposition", "Preconditions and steps", "Expected results", "Test data"],
-    "range": [0.425, 0.54]
+    "copy": "100+ test cases. Positive, negative, boundary.",
+    "detail": [
+      "Scenario to case decomposition",
+      "Preconditions and steps",
+      "Expected results",
+      "Test data"
+    ],
+    "range": [
+      0.425,
+      0.54
+    ]
   },
   {
     "id": 5,
@@ -41,8 +73,16 @@
     "step": "05",
     "heading": "Manual Execution",
     "copy": "Smoke → Sanity → Functional → Regression → Integration → UAT",
-    "detail": ["500+ cases executed", "Web and mobile", "Cross-browser", "Cross-platform", "Role-based access"],
-    "range": [0.54, 0.655]
+    "detail": [
+      "8+ web and mobile applications",
+      "Cross-browser",
+      "Cross-platform",
+      "Role-based access"
+    ],
+    "range": [
+      0.54,
+      0.655
+    ]
   },
   {
     "id": 6,
@@ -50,17 +90,34 @@
     "step": "06",
     "heading": "API & Database Validation",
     "copy": "The UI said OK. I checked whether the data agreed.",
-    "detail": ["50+ REST APIs in Postman", "Status and response validation", "SQL backend verification", "Data integrity"],
-    "range": [0.655, 0.77]
+    "detail": [
+      "50+ API endpoints in Postman",
+      "Status and response validation",
+      "SQL backend verification",
+      "Data integrity"
+    ],
+    "range": [
+      0.655,
+      0.77
+    ]
   },
   {
     "id": 7,
     "slug": "defect-tracking",
     "step": "07",
     "heading": "Defect Tracking",
-    "copy": "120+ defects caught before production.",
-    "detail": ["Jira logging", "Severity and priority", "Reproduction steps", "Evidence attached", "Defect life cycle"],
-    "range": [0.77, 0.885]
+    "copy": "150+ defects logged, tracked and verified.",
+    "detail": [
+      "Jira logging",
+      "Severity and priority",
+      "Reproduction steps",
+      "Evidence attached",
+      "Defect life cycle"
+    ],
+    "range": [
+      0.77,
+      0.885
+    ]
   },
   {
     "id": 8,
@@ -68,7 +125,16 @@
     "step": "08",
     "heading": "Retest & Sign-off",
     "copy": "Fixed is not the same as verified. I verify.",
-    "detail": ["Fix validation", "Regression on impacted areas", "UAT support", "Test summary", "Release readiness"],
-    "range": [0.885, 1.0]
+    "detail": [
+      "Fix validation",
+      "Regression on impacted areas",
+      "UAT support",
+      "Test summary",
+      "Release readiness"
+    ],
+    "range": [
+      0.885,
+      1.0
+    ]
   }
 ]

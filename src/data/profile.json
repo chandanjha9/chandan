@@ -37,11 +37,30 @@
     "toggle3d": "View in 3D"
   },
   "stats": [
-    { "value": "1+", "unit": "Year", "label": "Experience" },
-    { "value": "300+", "label": "Test Cases Designed" },
-    { "value": "500+", "label": "Test Cases Executed" },
-    { "value": "120+", "label": "Defects Found" },
-    { "value": "50+", "label": "APIs Verified" },
-    { "value": "15+", "label": "ERP Modules" }
+    {
+      "value": "1+",
+      "unit": "Year",
+      "label": "Experience"
+    },
+    {
+      "value": "100+",
+      "label": "Test Scenarios & Cases Designed"
+    },
+    {
+      "value": "8+",
+      "label": "Web & Mobile Apps Tested"
+    },
+    {
+      "value": "150+",
+      "label": "Defects Logged"
+    },
+    {
+      "value": "50+",
+      "label": "API Endpoints Tested"
+    },
+    {
+      "value": "8+",
+      "label": "ERP Modules"
+    }
   ]
 }

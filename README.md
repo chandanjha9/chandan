@@ -35,6 +35,33 @@ Add `?debug` to the URL to show the live scroll offset, active station and local
 - The canvas is `React.lazy`-loaded (Three.js is a separate chunk) and unmounts once
   the journey has scrolled off screen, which releases the WebGL context.
 
+## Decisions and amendments to the brief
+
+Approved at the phase 1 gate review:
+
+- **Native document scroll instead of drei `ScrollControls`.** `ScrollControls` lives
+  inside the canvas, so unmounting the canvas after scene 8 would remove the scroll
+  container with it.
+- **`curve.getPoint` instead of `getPointAt`,** so stations land exactly on their
+  control points. To keep speed even: stations are spaced roughly evenly
+  (`npm run check:spacing` fails above 1.25× longest/shortest leg), and each leg is
+  arc-length remapped inside `CameraRig`.
+- **`PCFShadowMap`** (three r18x removed `PCFSoftShadowMap`).
+- **Content source:** the resume PDF in `public/` overrides the brief's figures.
+  Percentage-improvement claims are kept off the site.
+- **Character animation:** Quaternius CC0 instead of Mixamo. Where an office motion
+  isn't available, the character holds a seated or standing idle and the scene's
+  meaning is carried by props, camera and UI animation.
+
+Amended acceptance criteria:
+
+- *Console:* no console errors, and no warnings originating from this project's code.
+  Library-internal deprecation warnings (e.g. `THREE.Clock` inside React Three Fiber)
+  are not blockers.
+- *Lighthouse mobile Performance 75+* applies to the **fallback path**. The 3D path's
+  score is reported separately for information. GPU-less Lighthouse runs render WebGL
+  in software.
+
 ## Asset pipeline (from phase 2)
 
 Raw downloads (Mixamo character + clips, CC0 props) go in `raw/`, which is git-ignored.

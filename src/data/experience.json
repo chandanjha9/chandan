@@ -2,16 +2,17 @@
   {
     "company": "Wayinfotech Solutions",
     "role": "QA Engineer",
-    "location": "Noida, Uttar Pradesh",
+    "location": "Noida, Sector 62",
     "from": "Jul 2025",
     "to": "Present",
     "current": true,
     "points": [
-      "Designed and maintained 300+ manual test cases and scenarios from business requirements, improving coverage across ERP applications.",
-      "Executed 500+ manual test cases across multiple release cycles, identifying 120+ defects before production.",
-      "Verified 50+ REST APIs in Postman and confirmed backend data accuracy with SQL queries.",
-      "Logged and tracked 120+ defects in Jira, collaborating with developers to validate fixes and support timely releases.",
-      "Assessed UI functionality, business logic, role-based access control and end-to-end workflows across 15+ ERP modules."
+      "Analyzed business requirements and functional specifications to design 100+ effective test scenarios and test cases.",
+      "Carried out Functional, Regression, Integration, System, Smoke, and Sanity Testing across 8+ Web and Mobile Applications.",
+      "Performed API Testing on 50+ endpoints using Postman and confirmed backend data using SQL queries for database verification.",
+      "Logged, tracked, and verified 150+ software defects using Jira while managing the complete Defect Life Cycle.",
+      "Validated UI functionality, business logic, role-based access, and end-to-end business workflows across 8+ ERP modules.",
+      "Collaborated with a cross-functional team of 10+ Developers, Business Analysts, and Product Owners across 15+ Agile sprints and prepared test execution reports before production releases."
     ]
   }
 ]

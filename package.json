@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "fonts": "node scripts/copy-fonts.mjs"
+    "fonts": "node scripts/copy-fonts.mjs",
+    "check:spacing": "node scripts/check-spacing.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

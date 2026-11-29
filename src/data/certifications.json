@@ -7,10 +7,24 @@
     "featured": true
   },
   {
+    "kind": "Certification",
+    "title": "Restaurant ERP Software Testing Training",
+    "issuer": "",
+    "year": "",
+    "featured": false
+  },
+  {
+    "kind": "Certification",
+    "title": "Advanced SQL Certification",
+    "issuer": "",
+    "year": "",
+    "featured": false
+  },
+  {
     "kind": "Education",
     "title": "Bachelor of Computer Applications (BCA)",
     "issuer": "Chaudhary Charan Singh University, Meerut",
-    "year": "2026",
+    "year": "Mar 2023 – Apr 2026",
     "featured": false
   }
 ]

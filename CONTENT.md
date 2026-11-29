@@ -15,6 +15,19 @@ Paste the file into https://jsonlint.com to find the line.
 
 ---
 
+## The resume is the source of truth
+
+Everything on the site must match the resume PDF in `public/Chandan_Jha_QA_Engineer.pdf`:
+every number, date, project, skill and certification. When you update the resume:
+
+1. Replace the PDF in `public/` (keep the file name).
+2. Go through the files below and make them say what the resume says.
+3. Leave percentage-improvement claims ("…by 20%") off the site, even when the resume
+   has them.
+
+Numbers appear in more than one file. After changing one, search the `src/data/` folder
+for the old value (for example `150+`) to catch the other places.
+
 ## Add a project — `src/data/projects.json`
 
 Copy an existing project block, paste it after the last one (put a comma between the
@@ -35,17 +48,18 @@ two blocks) and change the values:
 }
 ```
 
-- Use 4–5 `points` per project.
+- Copy the bullet points from the resume.
+- `platform` can be left as `""` if the resume doesn't say; it is then not shown.
 - `featured: true` highlights the card. Use it for one project at a time.
 - Describe the project by its domain (for example "Hospital management system"), not
   by the client company's name.
 
 ## Update a number — `src/data/profile.json`
 
-The six counters are under `"stats"`. Change `value` only, for example `"300+"` to `"400+"`.
-Then update the same number anywhere else it appears:
+The counters are under `"stats"`. Change `value`, for example `"150+"` to `"200+"`, and
+`label` if the wording changes. Then update the same number anywhere else it appears:
 
-- `src/data/scenes.json` — the scene lines and detail lists (for example "300+ test cases")
+- `src/data/scenes.json` — the scene lines and detail lists (for example "100+ test cases")
 - `src/data/experience.json` — your job bullet points
 
 ## Add a job — `src/data/experience.json`
@@ -61,7 +75,8 @@ work there.
 
 ## Certifications and education — `src/data/certifications.json`
 
-One block per card.
+One block per card. `"kind"` is `"Certification"` or `"Education"`. `featured: true`
+gives a card extra prominence (used for GenAI & AI Agents for QA Automation).
 
 ## Contact details, headings, hero text — `src/data/profile.json`
 

@@ -5,30 +5,65 @@ import { STATIONS } from './stations.js';
 import { journey, stationAt, STATION_RANGES, STATION_COUNT, TRAVEL_SHARE } from '../state/journey.js';
 
 const LAMBDA = 4;
+// ?debug exposes the live camera position for the scroll smoothness check.
+const DEBUG = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
 const smooth = (x) => x * x * (3 - 2 * x);
 
 /**
- * Maps journey offset (0→1) to a curve parameter t (0→1).
- * Control point k sits exactly at t = k / 8. Within a station's range the camera
- * spends the first TRAVEL_SHARE travelling in from the previous station, then holds
- * while the scene's local animation plays.
+ * Maps journey offset (0→1) to { seg, s }: the leg the camera is on (arriving at
+ * station seg + 1) and the eased fraction 0→1 travelled along it. Within a station's
+ * range the camera spends the first TRAVEL_SHARE travelling in from the previous
+ * station, then holds while the scene's local animation plays.
  */
-export function offsetToCurveT(offset) {
+export function offsetToLeg(offset) {
   const k = stationAt(offset);
-  if (k === 0) return 0;
+  if (k === 0) return { seg: 0, s: 0 };
   const [a, b] = STATION_RANGES[k];
-  const travel = Math.min(1, (offset - a) / ((b - a) * TRAVEL_SHARE));
-  return (k - 1 + smooth(Math.max(0, travel))) / (STATION_COUNT - 1);
+  const travel = Math.min(1, Math.max(0, (offset - a) / ((b - a) * TRAVEL_SHARE)));
+  return { seg: k - 1, s: smooth(travel) };
+}
+
+const ARC_SAMPLES = 48;
+
+/**
+ * Per-leg arc-length tables. getPoint is parameterised per control point, not by
+ * distance, so speed varies inside a leg; these tables convert "fraction of the
+ * leg's length" into the curve parameter so motion inside each leg is even.
+ * Stations still land exactly on their control points.
+ */
+function buildArcTables(curve, legs) {
+  return Array.from({ length: legs }, (_, k) => {
+    const lengths = [0];
+    let prev = curve.getPoint(k / legs);
+    for (let i = 1; i <= ARC_SAMPLES; i++) {
+      const p = curve.getPoint((k + i / ARC_SAMPLES) / legs);
+      lengths.push(lengths[i - 1] + p.distanceTo(prev));
+      prev = p;
+    }
+    return lengths;
+  });
+}
+
+function legFractionToT(tables, legs, seg, s) {
+  const lengths = tables[seg];
+  const target = s * lengths[ARC_SAMPLES];
+  let i = 1;
+  while (i < ARC_SAMPLES && lengths[i] < target) i++;
+  const span = lengths[i] - lengths[i - 1] || 1;
+  const local = (i - 1 + (target - lengths[i - 1]) / span) / ARC_SAMPLES;
+  return (seg + local) / legs;
 }
 
 export default function CameraRig() {
   const camera = useThree((s) => s.camera);
 
-  const { posCurve, lookCurve } = useMemo(() => {
+  const { posCurve, lookCurve, arcTables } = useMemo(() => {
     const toVecs = (key) => STATIONS.map((s) => new THREE.Vector3(...s[key]));
+    const pc = new THREE.CatmullRomCurve3(toVecs('cam'), false, 'centripetal');
     return {
-      posCurve: new THREE.CatmullRomCurve3(toVecs('cam'), false, 'centripetal'),
+      posCurve: pc,
       lookCurve: new THREE.CatmullRomCurve3(toVecs('look'), false, 'centripetal'),
+      arcTables: buildArcTables(pc, STATION_COUNT - 1),
     };
   }, []);
 
@@ -40,8 +75,10 @@ export default function CameraRig() {
   useFrame((state, rawDelta) => {
     // Clamp delta so a backgrounded tab does not produce one giant jump.
     const delta = Math.min(rawDelta, 0.1);
-    const t = offsetToCurveT(journey.offset);
-    // getPoint (not getPointAt) so each station lands exactly on its control point.
+    const { seg, s } = offsetToLeg(journey.offset);
+    // Even speed along the camera path; the look-at target shares the same t so the
+    // two stay in step. getPoint (not getPointAt) keeps station stops exact.
+    const t = legFractionToT(arcTables, STATION_COUNT - 1, seg, s);
     posCurve.getPoint(t, targetPos);
     lookCurve.getPoint(t, targetLook);
 
@@ -64,6 +101,7 @@ export default function CameraRig() {
 
     camera.position.copy(p);
     camera.lookAt(l);
+    if (DEBUG) window.__rig = { x: p.x, y: p.y, z: p.z, seg, s, offset: journey.offset };
   });
 
   return null;

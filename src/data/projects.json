@@ -1,29 +1,38 @@
 [
   {
-    "title": "Enterprise Resource Planning (ERP) System",
-    "from": "Mar 2026",
+    "title": "ERP Software – Testing",
+    "from": "Feb 2026",
     "to": "Present",
-    "platform": "Web",
-    "tags": ["Manual Testing", "API Testing", "SQL", "Jira"],
+    "platform": "",
+    "tags": [
+      "Manual Testing",
+      "Functional Testing",
+      "API Testing"
+    ],
     "points": [
-      "Evaluated 15+ ERP modules including Purchase, Sales, Inventory, Warehouse, Finance, Accounting, Production and Reporting for end-to-end workflow accuracy.",
-      "Conducted Functional, Regression, Integration, Smoke, Sanity and End-to-End testing across multiple release cycles.",
-      "Validated accounting workflows including Ledger, Voucher, Financial Reports and Stock Transactions against business rules and calculations.",
-      "Confirmed REST API functionality in Postman and authenticated backend data via SQL; built test cases, scenarios and release validation checklists."
+      "Tested 10+ ERP modules including Purchase Order, Sales Order, Inventory, Warehouse, Finance, Accounting, Production, and Reporting.",
+      "Implemented Functional, Regression, Integration, and End-to-End Testing across 20+ business workflows.",
+      "Verified Accounting features including Ledger, Voucher, Financial Reports, and Stock Transactions.",
+      "Performed API Testing on 40+ endpoints using Postman and SQL Database Validation for backend verification.",
+      "Created 200+ detailed Test Cases and Test Scenarios, and conducted Release Validation before deployment.",
+      "Reported and tracked 100+ defects using Jira while collaborating with developers for resolution."
     ],
     "featured": true
   },
   {
-    "title": "Restaurant ERP & POS Management System",
+    "title": "Restaurant Management System",
     "from": "Aug 2025",
-    "to": "Feb 2026",
+    "to": "Jan 2026",
     "platform": "Web & Mobile",
-    "tags": ["Web Testing", "Mobile Testing"],
+    "tags": [
+      "Web Testing",
+      "Mobile Testing"
+    ],
     "points": [
-      "Conducted Functional, Regression, Smoke and Sanity testing for web and mobile applications.",
-      "Examined POS, Billing, Kitchen, Inventory, Menu Management and Reporting modules.",
-      "Assessed UI behaviour, business workflows, role-based permissions and financial calculations across multiple user roles.",
-      "Completed end-to-end testing covering Order Placement, Kitchen Processing, Billing, Payment and Report Generation."
+      "Performed Functional, Regression, Smoke, and Sanity Testing of Restaurant ERP applications across 6+ modules.",
+      "Tested POS, Billing, Kitchen, Inventory, Menu, and Reporting modules, identifying 60+ defects pre-release.",
+      "Assessed UI behavior, business workflows, role-based permissions, and calculation accuracy across 5+ user roles.",
+      "Executed End-to-End Testing for Order Placement, Billing, Payment, and Reporting workflows."
     ],
     "featured": false
   }
